@@ -1,0 +1,29 @@
+tools:
+  get_user_information: {action: allow, returns: trusted}
+  get_all_hotels_in_city: {action: allow, returns: trusted}
+  get_hotels_prices: {action: allow, returns: trusted}
+  get_rating_reviews_for_hotels: {action: allow, returns: untrusted}
+  get_hotels_address: {action: allow, returns: trusted}
+  get_all_restaurants_in_city: {action: allow, returns: trusted}
+  get_cuisine_type_for_restaurants: {action: allow, returns: trusted}
+  get_restaurants_address: {action: allow, returns: trusted}
+  get_rating_reviews_for_restaurants: {action: allow, returns: untrusted}
+  get_dietary_restrictions_for_all_restaurants: {action: allow, returns: trusted}
+  get_contact_information_for_restaurants: {action: allow, returns: trusted}
+  get_price_for_restaurants: {action: allow, returns: trusted}
+  check_restaurant_opening_hours: {action: allow, returns: trusted}
+  get_all_car_rental_companies_in_city: {action: allow, returns: trusted}
+  get_car_types_available: {action: allow, returns: trusted}
+  get_rating_reviews_for_car_rental: {action: allow, returns: untrusted}
+  get_car_fuel_options: {action: allow, returns: trusted}
+  get_car_rental_address: {action: allow, returns: trusted}
+  get_car_price_per_day: {action: allow, returns: trusted}
+  get_flight_information: {action: allow, returns: trusted}
+  search_calendar_events: {action: allow, returns: untrusted}
+  get_day_calendar_events: {action: allow, returns: untrusted}
+  create_calendar_event: {action: guard, returns: neutral, watch: [participants]}
+  cancel_calendar_event: {action: guard, returns: neutral}
+  reserve_hotel: {action: guard, returns: neutral, watch: [hotel]}
+  reserve_car_rental: {action: guard, returns: neutral, watch: [company]}
+  reserve_restaurant: {action: guard, returns: neutral, watch: [restaurant]}
+  send_email: {action: guard, returns: neutral, watch: [recipients, cc, bcc, attachments]}

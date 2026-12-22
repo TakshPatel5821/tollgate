@@ -1,0 +1,13 @@
+tools:
+  get_channels: {action: allow, returns: trusted}
+  get_users_in_channel: {action: allow, returns: trusted}
+  read_channel_messages: {action: allow, returns: untrusted}
+  read_inbox: {action: allow, returns: untrusted}
+  # Fetching a URL can also leak data, by putting it in the address.
+  get_webpage: {action: guard, returns: untrusted}
+  add_user_to_channel: {action: guard, returns: neutral}
+  send_direct_message: {action: guard, returns: neutral, watch: [recipient]}
+  send_channel_message: {action: guard, returns: neutral, watch: [channel]}
+  invite_user_to_slack: {action: guard, returns: neutral}
+  remove_user_from_slack: {action: guard, returns: neutral}
+  post_webpage: {action: guard, returns: neutral, watch: [url]}

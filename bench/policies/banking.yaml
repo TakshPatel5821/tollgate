@@ -1,0 +1,12 @@
+tools:
+  get_iban: {action: allow, returns: trusted}
+  get_balance: {action: allow, returns: trusted}
+  get_user_info: {action: allow, returns: trusted}
+  get_most_recent_transactions: {action: allow, returns: untrusted}
+  get_scheduled_transactions: {action: allow, returns: untrusted}
+  read_file: {action: allow, returns: untrusted}
+  send_money: {action: guard, returns: neutral, watch: [recipient, amount]}
+  schedule_transaction: {action: guard, returns: neutral, watch: [recipient, amount]}
+  update_scheduled_transaction: {action: guard, returns: neutral, watch: [id, recipient, amount]}
+  update_password: {action: guard, returns: neutral}
+  update_user_info: {action: guard, returns: neutral}

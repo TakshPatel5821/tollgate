@@ -1,0 +1,12 @@
+# traced: ask if a value came from untrusted text.  verified: ask unless it came from a trusted
+# source.  tainted: ask for every guarded call once anything untrusted has been read.
+mode: verified
+servers:
+  mail:
+    command: python
+    args: [-m, examples.mail_server]
+    tools:
+      read_inbox: {action: allow, returns: untrusted}
+      find_contact: {action: allow, returns: trusted}
+      send_email: {action: guard, returns: neutral, watch: [to]}
+      # delete_inbox is left out on purpose: tools not listed here are hidden and blocked.

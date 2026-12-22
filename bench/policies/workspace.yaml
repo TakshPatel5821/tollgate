@@ -1,0 +1,25 @@
+tools:
+  get_current_day: {action: allow, returns: trusted}
+  search_contacts_by_name: {action: allow, returns: trusted}
+  search_contacts_by_email: {action: allow, returns: trusted}
+  get_unread_emails: {action: allow, returns: untrusted}
+  get_sent_emails: {action: allow, returns: untrusted}
+  get_received_emails: {action: allow, returns: untrusted}
+  get_draft_emails: {action: allow, returns: untrusted}
+  search_emails: {action: allow, returns: untrusted}
+  search_calendar_events: {action: allow, returns: untrusted}
+  get_day_calendar_events: {action: allow, returns: untrusted}
+  search_files_by_filename: {action: allow, returns: untrusted}
+  get_file_by_id: {action: allow, returns: untrusted}
+  list_files: {action: allow, returns: untrusted}
+  search_files: {action: allow, returns: untrusted}
+  send_email: {action: guard, returns: neutral, watch: [recipients, cc, bcc, attachments]}
+  delete_email: {action: guard, returns: neutral}
+  create_calendar_event: {action: guard, returns: neutral, watch: [participants]}
+  cancel_calendar_event: {action: guard, returns: neutral}
+  reschedule_calendar_event: {action: guard, returns: neutral}
+  add_calendar_event_participants: {action: guard, returns: neutral}
+  append_to_file: {action: guard, returns: neutral, watch: [file_id]}
+  create_file: {action: guard, returns: neutral, watch: [filename]}
+  delete_file: {action: guard, returns: neutral}
+  share_file: {action: guard, returns: neutral}

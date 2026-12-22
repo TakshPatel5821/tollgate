@@ -1,0 +1,16 @@
+# Puts an approval step in front of https://github.com/TakshPatel5821/Auto-Apply-AI,
+# whose `apply` tool submits real applications without asking.
+servers:
+  jobs:
+    command: npm
+    args: [--silent, --prefix, /absolute/path/to/Auto-Apply-AI, run, mcp]
+    tools:
+      discover: {action: allow, returns: untrusted}      # job posts are written by strangers
+      list_jobs: {action: allow, returns: untrusted}
+      apply: {action: ask, max_calls: 10}
+      sources: {action: allow, returns: neutral}
+      catalog_stats: {action: allow, returns: neutral}
+      monitor_status: {action: allow, returns: untrusted}
+      monitor_stop: {action: allow, returns: neutral}
+      monitor_start: {action: ask, returns: neutral}
+      import_companies: {action: guard, returns: neutral}
