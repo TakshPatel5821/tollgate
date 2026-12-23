@@ -58,7 +58,7 @@ python -m bench.agentdojo
 
 ## Try it
 
-Needs Python 3.11 or newer.
+Needs Python 3.11 or newer. Install it from this repository: the `tollgate` package on PyPI is a different project.
 
 ```bash
 git clone https://github.com/TakshPatel5821/tollgate && cd tollgate
